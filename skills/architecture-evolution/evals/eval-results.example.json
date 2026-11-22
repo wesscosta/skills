@@ -1,0 +1,15 @@
+{
+  "skill_version": "0.2.0",
+  "skill_sha": "TO_FILL",
+  "environment": "TO_FILL",
+  "evaluator": "TO_FILL",
+  "evaluated_at": "TO_FILL",
+  "cases": [
+    {
+      "id": "AE-01",
+      "status": "not_run",
+      "evidence": "",
+      "notes": ""
+    }
+  ]
+}
