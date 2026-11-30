@@ -2,7 +2,7 @@
 name: architecture-evolution
 description: "Audita, planeja, refatora e verifica arquitetura de software existente com evidências. Use para legibilidade, acoplamento, coesão, dívida técnica, SOLID, DRY, KISS, YAGNI, padrões de projeto, untangle-codebase e refatoração incremental segura; não reescreva sistemas automaticamente. Supports architecture audit, refactoring and codebase untangling."
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
   status: "experimental"
 ---
 

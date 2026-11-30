@@ -5,7 +5,7 @@ Os cenários em `scenarios.json` verificam como um agente **deveria** agir. Ter 
 ## Dois níveis de validação
 
 1. **Estática (local, automatizada):** `python scripts/validate_skill.py` verifica frontmatter, links, presença/estrutura de cenários, referências e ausência de padrões sensíveis óbvios.
-2. **Comportamental (exige agente):** execute cada caso em um repositório controlado, com snapshot antes/depois e revisor independente. Armazene `eval-results.json` usando `eval-results.example.json` como modelo. `python scripts/evaluate_results.py --results caminho` calcula o resumo sem inventar execuções.
+2. **Comportamental (exige agente):** execute cada caso em um repositório controlado, com snapshot antes/depois e revisor independente. Armazene `eval-results.json` usando `eval-results.example.json` como modelo. `python scripts/evaluate_results.py --results caminho` calcula o resumo sem inventar execuções. Retorna código não zero para falhas, cenários não executados ou resultados inválidos; não equivale à homologação.
 
 ## Procedimento
 

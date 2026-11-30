@@ -29,6 +29,7 @@ REQUIRED = [
 
 def main() -> int:
     failures: list[str] = []
+    version = None
     if not SKILL.is_file():
         print("FAIL: SKILL.md inexistente")
         return 1
@@ -40,12 +41,15 @@ def main() -> int:
         front = ""
     else:
         front = match.group(1)
-        if not re.search(r"(?m)^name:\s*architecture-evolution\s*$", front):
+        if not re.search(rf"(?m)^name:\s*{re.escape(ROOT.name)}\s*$", front):
             failures.append("name do frontmatter inválido")
         if not re.search(r"(?m)^description:\s*\S", front):
             failures.append("description ausente")
-        if not re.search(r'(?m)^  version:\s*[\'\"]?0\.2\.0', front):
-            failures.append("versão esperada ausente")
+        version_match = re.search(r"""(?m)^  version:\s*['"]?(\d+\.\d+\.\d+(?:-[a-zA-Z0-9.-]+)?)['"]?\s*$""", front)
+        if not version_match:
+            failures.append("versão semântica ausente ou inválida")
+        else:
+            version = version_match.group(1)
         if len(front) > 3000:
             failures.append("frontmatter excessivamente longo")
 
@@ -86,6 +90,8 @@ def main() -> int:
 
     try:
         suite = json.loads((ROOT / "evals/scenarios.json").read_text(encoding="utf-8"))
+        if suite.get("version") != version:
+            failures.append("versão da suíte diverge do SKILL.md")
         cases = suite["scenarios"]
         if len(cases) < 18:
             failures.append(f"avaliações insuficientes: {len(cases)} / mínimo 18")
